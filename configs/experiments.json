@@ -1,0 +1,189 @@
+{
+  "_comment": "Single source of truth for models, task sets and global-alpha values. Read by eval/ (via eval/experiment_config.py), scripts/common.sh and analysis/.",
+  "models": {
+    "qwen3": {
+      "hf_name": "Qwen/Qwen3-30B-A3B",
+      "router_cls": "Qwen3MoeTopKRouter"
+    },
+    "qwen35": {
+      "hf_name": "Qwen/Qwen3.5-35B-A3B",
+      "router_cls": "Qwen3_5MoeTopKRouter"
+    },
+    "gemma4": {
+      "hf_name": "google/gemma-4-26B-A4B",
+      "router_cls": "Gemma4TextRouter"
+    },
+    "mixtral": {
+      "hf_name": "mistralai/Mixtral-8x7B-v0.1",
+      "router_cls": "MixtralTopKRouter"
+    },
+    "olmoe": {
+      "hf_name": "allenai/OLMoE-1B-7B-0924",
+      "router_cls": "OlmoeTopKRouter"
+    },
+    "gptoss": {
+      "hf_name": "unsloth/gpt-oss-20b-BF16",
+      "router_cls": "GptOssTopKRouter",
+      "_note": "BF16 copy of openai/gpt-oss-20b"
+    }
+  },
+  "task_sets": {
+    "belebele": {
+      "tasks": "from_languages",
+      "num_fewshot": 0,
+      "_note": "belebele_<code> for all 100 languages in configs/languages.json"
+    },
+    "belebele_eng": {
+      "tasks": [
+        "belebele_eng_Latn"
+      ],
+      "num_fewshot": 0
+    },
+    "mmlu": {
+      "tasks": [
+        "global_mmlu_full_ar",
+        "global_mmlu_full_bn",
+        "global_mmlu_full_en",
+        "global_mmlu_full_id",
+        "global_mmlu_full_ja",
+        "global_mmlu_full_sw",
+        "global_mmlu_full_yo",
+        "global_mmlu_full_zh",
+        "global_mmlu_full_it",
+        "global_mmlu_full_tr",
+        "global_mmlu_full_hi",
+        "global_mmlu_full_es",
+        "global_mmlu_full_am",
+        "global_mmlu_full_cs",
+        "global_mmlu_full_el",
+        "global_mmlu_full_fa",
+        "global_mmlu_full_ha",
+        "global_mmlu_full_he",
+        "global_mmlu_full_ig",
+        "global_mmlu_full_ne",
+        "global_mmlu_full_ro",
+        "global_mmlu_full_ru",
+        "global_mmlu_full_si",
+        "global_mmlu_full_so",
+        "global_mmlu_full_sv",
+        "global_mmlu_full_te",
+        "global_mmlu_full_uk",
+        "global_mmlu_full_vi",
+        "global_mmlu_full_de",
+        "global_mmlu_full_fr",
+        "global_mmlu_full_ko",
+        "global_mmlu_full_nl",
+        "global_mmlu_full_pl",
+        "global_mmlu_full_pt",
+        "global_mmlu_full_sr",
+        "global_mmlu_full_fil",
+        "global_mmlu_full_lt",
+        "global_mmlu_full_ms",
+        "global_mmlu_full_ky",
+        "global_mmlu_full_mg",
+        "global_mmlu_full_ny",
+        "global_mmlu_full_sn"
+      ],
+      "num_fewshot": 0,
+      "_note": "42 languages were run; the analysis uses the 39 mapped in configs/languages.json"
+    },
+    "xcopa_xstory": {
+      "tasks": [
+        "xcopa_et",
+        "xcopa_ht",
+        "xcopa_id",
+        "xcopa_it",
+        "xcopa_qu",
+        "xcopa_sw",
+        "xcopa_ta",
+        "xcopa_th",
+        "xcopa_tr",
+        "xcopa_vi",
+        "xcopa_zh",
+        "xstorycloze_ar",
+        "xstorycloze_en",
+        "xstorycloze_es",
+        "xstorycloze_eu",
+        "xstorycloze_hi",
+        "xstorycloze_id",
+        "xstorycloze_my",
+        "xstorycloze_ru",
+        "xstorycloze_sw",
+        "xstorycloze_te",
+        "xstorycloze_zh"
+      ],
+      "num_fewshot": 5
+    }
+  },
+  "global_alpha": {
+    "_note": "Grid-searched alpha per reduced r (median per-token cosine after the residual, validation set). Qwen3/Qwen3.5/Olmoe: moe_scale on the routed-expert output; Gemma4: post_norm_scale after the post-MoE RMSNorm. alpha=1.00 means identical to standard top-r reduction.",
+    "qwen3": {
+      "2": 0.5,
+      "3": 0.6,
+      "4": 0.7,
+      "5": 0.8,
+      "6": 0.85,
+      "7": 0.95
+    },
+    "qwen35": {
+      "2": 0.5,
+      "3": 0.6,
+      "4": 0.7,
+      "5": 0.8,
+      "6": 0.85,
+      "7": 0.95
+    },
+    "gemma4": {
+      "2": 0.9,
+      "3": 0.95,
+      "4": 0.95,
+      "5": 0.95,
+      "6": 1.0,
+      "7": 1.0
+    },
+    "olmoe": {
+      "2": 1.2,
+      "3": 1.05,
+      "4": 1.05,
+      "5": 1.05,
+      "6": 1.0,
+      "7": 1.0
+    }
+  },
+  "alpha_grid": {
+    "global": [
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "token": [
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.1
+    ],
+    "olmoe": [
+      1.0,
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.3
+    ]
+  }
+}

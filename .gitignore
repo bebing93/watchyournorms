@@ -1,0 +1,7 @@
+# experiment outputs (large); see README for the expected layout
+results/
+paper_out/
+logs/
+__pycache__/
+*.pyc
+.venv/

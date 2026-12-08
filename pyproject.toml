@@ -1,0 +1,24 @@
+[project]
+name = "watchyournorms"
+version = "0.1.0"
+description = "Code for 'Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs'"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+# Versions used for the paper (Python 3.13, CUDA 12, 4x H100 80GB).
+dependencies = [
+    "torch==2.11.0",
+    "transformers==5.5.0",
+    "accelerate==1.13.0",
+    "datasets==4.8.4",
+    "lm-eval==0.4.11",
+    "sacrebleu==2.6.0",
+    "numpy==2.4.4",
+    "pandas==3.0.2",
+    "pyarrow==23.0.1",
+    "matplotlib==3.10.8",
+    "flash-linear-attention==0.5.0",  # fast Gated-DeltaNet kernels for Qwen3.5
+]
+
+[tool.uv]
+package = false
